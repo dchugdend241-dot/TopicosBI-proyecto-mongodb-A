@@ -2,7 +2,7 @@
 
 **Autor:** Chugden Delgado Diego Cesar
 
-Topicos
+Topicos de Inteligencia
 ## Descripción
 Proyecto práctico de integración de MongoDB y MongoDB Atlas utilizando Python, PyMongo y Visual Studio Code.
 

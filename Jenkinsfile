@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    environment {
+        PYTHON = 'C:\\Users\\DIEGO\\AppData\\Local\\Programs\\Python\\Python311\\python.exe'
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -12,24 +16,29 @@ pipeline {
 
         stage('Verificar proyecto') {
             steps {
-                echo 'Verificando archivos del proyecto MongoDB'
+                echo 'Verificando archivos del proyecto'
                 bat 'dir'
                 bat 'dir notebook'
             }
         }
 
+        stage('Verificar Python') {
+            steps {
+                bat '"%PYTHON%" --version'
+                bat '"%PYTHON%" -m pip --version'
+            }
+        }
+
         stage('Instalar dependencias') {
             steps {
-                echo 'Instalando dependencias de Python'
-                bat 'python -m pip install --upgrade pip'
-                bat 'python -m pip install -r requirements.txt'
+                bat '"%PYTHON%" -m pip install -r requirements.txt'
             }
         }
 
         stage('Verificar codigo Python') {
             steps {
-                echo 'Comprobando sintaxis de los archivos Python'
-                bat 'python -m compileall notebook'
+                bat '"%PYTHON%" -m compileall -q notebook'
+                echo 'Sintaxis de Python verificada'
             }
         }
 
@@ -42,12 +51,11 @@ pipeline {
 
     post {
         success {
-            echo 'El proyecto MongoDB paso las verificaciones'
+            echo 'Proyecto MongoDB verificado correctamente'
         }
 
         failure {
-            echo 'Se produjo un error durante el pipeline'
+            echo 'Error durante la ejecucion del pipeline'
         }
     }
 }
-
