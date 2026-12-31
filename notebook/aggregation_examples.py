@@ -60,6 +60,42 @@ def realizar_agregaciones(libros, nombre_mongo):
     for doc in libros.aggregate(pipeline):
         print(doc)
 
+    # 4. Buscar libros que tengan todas las categorías
+    print("\n4. Libros con categorías novela e historia:")
+
+    for doc in libros.find({
+        'categorias': {
+            '$all': ['novela', 'historia']
+        }
+    }):
+        print(doc)
+
+    # 5. Buscar libros con exactamente 2 categorías
+    print("\n5. Libros con exactamente 2 categorías:")
+
+    for doc in libros.find({
+        'categorias': {'$size': 2}
+    }):
+        print(doc)
+
+    # 6. Buscar libros por título que empiece con La
+    print("\n6. Libros cuyo título empieza con La:")
+
+    for doc in libros.find({
+        'titulo': {
+            '$regex': '^La',
+            '$options': 'i'
+        }
+    }):
+        print(doc)
+
+    # 7. Buscar libros de una editorial específica
+    print("\n7. Libros de la editorial Santillana:")
+
+    for doc in libros.find({
+        'editor.nombre': 'Santillana'
+    }):
+        print(doc)
 
 realizar_agregaciones(libros_local, "MongoDB Localhost")
 realizar_agregaciones(libros_atlas, "MongoDB Atlas")

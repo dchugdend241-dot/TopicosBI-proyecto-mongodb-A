@@ -37,7 +37,23 @@ def consultar_libros(libros, nombre_mongo):
         resultado = libros.find_one({'_id': ObjectId(str(ejemplo_id))})
         print(resultado)
 
+    # 5. Ordenar libros por año, saltar 2 y mostrar 5
+    print("\n5. Libros ordenados por año:")
 
+    resultado = libros.find().sort('anio', -1).skip(2).limit(5)
+
+    for doc in resultado:
+        print(doc['titulo'], doc.get('anio'))
+
+    # 6. Contar libros publicados desde 1900
+    print("\n6. Cantidad de libros publicados desde 1900:")
+
+    cantidad = libros.count_documents({
+        'anio': {'$gte': 1900}
+    })
+
+    print("Cantidad:", cantidad)
+    
 # Consultar MongoDB Localhost
 consultar_libros(libros_local, 'MongoDB Localhost')
 
