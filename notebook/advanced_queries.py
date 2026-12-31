@@ -53,7 +53,7 @@ def consultar_avanzadas(libros, nombre_mongo):
             "Título:", doc['titulo'],
             "| Año:", doc['anio']
         )
-    
+        
 consultar_avanzadas(libros_local, "MongoDB Localhost")
 consultar_avanzadas(libros_atlas, "MongoDB Atlas")
 
