@@ -1,53 +1,224 @@
-from connect import db
+from connect import db_local, db_atlas
 
-# ==========================================
-# 1. SELECCIONAR LA COLECCION
-# ==========================================
-
-coleccion = db["prestamos"]
+# Seleccionar las colecciones libros
+libros_local = db_local.libros
+libros_atlas = db_atlas.libros
 
 
-# ==========================================
-# 2. INSERTAR UN DOCUMENTO
-# ==========================================
+# INSERT ONE: Insertar un libro
+libro = {
+    'titulo': 'Cien años de soledad',
+    'autor': 'Gabriel García Márquez',
+    'anio': 1967,
+    'categorias': ['novela', 'realismo mágico'],
+    'stock': 4
+}
 
-def insertar_uno(documento):
-    resultado = coleccion.insert_one(documento)
+res_local = libros_local.insert_one(libro)
+res_atlas = libros_atlas.insert_one(libro)
 
-    print("Documento insertado correctamente")
-    print("ID generado:", resultado.inserted_id)
-
-
-# ==========================================
-# 3. INSERTAR VARIOS DOCUMENTOS
-# ==========================================
-
-def insertar_varios(documentos):
-    resultado = coleccion.insert_many(documentos)
-
-    print("Documentos insertados correctamente")
-    print("Cantidad insertada:", len(resultado.inserted_ids))
-
-    for identificador in resultado.inserted_ids:
-        print("ID:", identificador)
+print('InsertOne Localhost id:', res_local.inserted_id)
+print('InsertOne Atlas id:', res_atlas.inserted_id)
 
 
-# ==========================================
-# 4. EJECUCION PRINCIPAL
-# ==========================================
-
-if __name__ == "__main__":
-
-    documento = {
-        "ejemplo": "Documento de prueba"
+# INSERT MANY: Insertar dos libros
+docs = [
+    {
+        'titulo': 'Don Quijote',
+        'autor': 'Cervantes',
+        'anio': 1605,
+        'categorias': ['clásico'],
+        'stock': 2
+    },
+    {
+        'titulo': 'La ciudad y los perros',
+        'autor': 'Mario Vargas Llosa',
+        'anio': 1963,
+        'categorias': ['novela'],
+        'stock': 3
     }
+]
 
-    insertar_uno(documento)
+res_many_local = libros_local.insert_many(docs)
+res_many_atlas = libros_atlas.insert_many(docs)
 
-    # Para insertar varios documentos:
-    # documentos = [
-    #     {"ejemplo": "Documento 1"},
-    #     {"ejemplo": "Documento 2"}
-    # ]
-    #
-    # insertar_varios(documentos)
+print('InsertMany Localhost ids:', res_many_local.inserted_ids)
+print('InsertMany Atlas ids:', res_many_atlas.inserted_ids)
+
+
+# INSERT MANY: Insertar 20 libros adicionales
+libros_nuevos = [
+    {
+        "titulo": "1984",
+        "autor": "George Orwell",
+        "anio": 1949,
+        "generos": ["distopía", "ciencia ficción", "política"],
+        "prestado": True,
+        "editorial": {
+            "nombre": "Secker & Warburg",
+            "pais": "Reino Unido"
+        }
+    },
+    {
+        "titulo": "Fahrenheit 451",
+        "autor": "Ray Bradbury",
+        "anio": 1953,
+        "generos": ["ciencia ficción", "distopía"],
+        "prestado": False,
+        "editorial": {
+            "nombre": "Ballantine Books",
+            "pais": "EE.UU."
+        }
+    },
+    {
+        "titulo": "El nombre del viento",
+        "autor": "Patrick Rothfuss",
+        "anio": 2007,
+        "generos": ["fantasía", "aventura"],
+        "prestado": True
+    },
+    {
+        "titulo": "Dune",
+        "autor": "Frank Herbert",
+        "anio": 1965,
+        "generos": ["ciencia ficción", "política", "religión"],
+        "prestado": False,
+        "editorial": {
+            "nombre": "Chilton Books",
+            "pais": "EE.UU."
+        }
+    },
+    {
+        "titulo": "Orgullo y prejuicio",
+        "autor": "Jane Austen",
+        "anio": 1813,
+        "generos": ["romance", "clásico"],
+        "prestado": False
+    },
+    {
+        "titulo": "El resplandor",
+        "autor": "Stephen King",
+        "anio": 1977,
+        "generos": ["terror", "suspense"],
+        "prestado": True
+    },
+    {
+        "titulo": "Neuromante",
+        "autor": "William Gibson",
+        "anio": 1984,
+        "generos": ["ciencia ficción", "ciberpunk"],
+        "prestado": False
+    },
+    {
+        "titulo": "Crónicas marcianas",
+        "autor": "Ray Bradbury",
+        "anio": 1950,
+        "generos": ["ciencia ficción", "cuentos"],
+        "prestado": True
+    },
+    {
+        "titulo": "Cien años de soledad",
+        "autor": "Gabriel García Márquez",
+        "anio": 1967,
+        "generos": ["realismo mágico", "novela"],
+        "prestado": False,
+        "editorial": {
+            "nombre": "Sudamericana",
+            "pais": "Argentina"
+        }
+    },
+    {
+        "titulo": "El código Da Vinci",
+        "autor": "Dan Brown",
+        "anio": 2003,
+        "generos": ["misterio", "thriller"],
+        "prestado": True
+    },
+    {
+        "titulo": "Matar un ruiseñor",
+        "autor": "Harper Lee",
+        "anio": 1960,
+        "generos": ["drama", "clásico"],
+        "prestado": False
+    },
+    {
+        "titulo": "La ladrona de libros",
+        "autor": "Markus Zusak",
+        "anio": 2005,
+        "generos": ["histórica", "drama"],
+        "prestado": True
+    },
+    {
+        "titulo": "Fundación",
+        "autor": "Isaac Asimov",
+        "anio": 1951,
+        "generos": ["ciencia ficción", "space opera"],
+        "prestado": False
+    },
+    {
+        "titulo": "El hobbit",
+        "autor": "J.R.R. Tolkien",
+        "anio": 1937,
+        "generos": ["fantasía", "aventura"],
+        "prestado": True
+    },
+    {
+        "titulo": "Rebelión en la granja",
+        "autor": "George Orwell",
+        "anio": 1945,
+        "generos": ["satira", "política", "clásico"],
+        "prestado": False
+    },
+    {
+        "titulo": "El perfume",
+        "autor": "Patrick Süskind",
+        "anio": 1985,
+        "generos": ["histórica", "drama", "misterio"],
+        "prestado": True
+    },
+    {
+        "titulo": "Sapiens: De animales a dioses",
+        "autor": "Yuval Noah Harari",
+        "anio": 2011,
+        "generos": ["ensayo", "historia", "no ficción"],
+        "prestado": False
+    },
+    {
+        "titulo": "El alquimista",
+        "autor": "Paulo Coelho",
+        "anio": 1988,
+        "generos": ["filosófica", "aventura"],
+        "prestado": True
+    },
+    {
+        "titulo": "Blade Runner (¿Sueñan los androides con ovejas eléctricas?)",
+        "autor": "Philip K. Dick",
+        "anio": 1968,
+        "generos": ["ciencia ficción", "filosófica"],
+        "prestado": False
+    },
+    {
+        "titulo": "Cumbres borrascosas",
+        "autor": "Emily Brontë",
+        "anio": 1847,
+        "generos": ["romance", "gótico", "clásico"],
+        "prestado": True
+    }
+]
+
+
+# Insertar los 20 libros en Localhost
+resultado_local = libros_local.insert_many(libros_nuevos)
+
+# Insertar los 20 libros en Atlas
+resultado_atlas = libros_atlas.insert_many(libros_nuevos)
+
+print('Insertados en Localhost:', len(resultado_local.inserted_ids))
+print('Insertados en Atlas:', len(resultado_atlas.inserted_ids))
+
+
+# Cerrar conexiones
+db_local.client.close()
+db_atlas.client.close()
+
+print('Proceso de inserción finalizado.')
