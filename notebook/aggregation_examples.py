@@ -70,11 +70,11 @@ def realizar_agregaciones(libros, nombre_mongo):
     }):
         print(doc)
 
-    # 5. Buscar libros con exactamente 2 categorías
-    print("\n5. Libros con exactamente 2 categorías:")
+    # 5. Buscar libros con exactamente 2 generos
+    print("\n5. Libros con exactamente 2 generos:")
 
     for doc in libros.find({
-        'categorias': {'$size': 2}
+        'generos': {'$size': 2}
     }):
         print(doc)
 
@@ -90,10 +90,10 @@ def realizar_agregaciones(libros, nombre_mongo):
         print(doc)
 
     # 7. Buscar libros de una editorial específica
-    print("\n7. Libros de la editorial Santillana:")
+    print("\n7. Libros de la editorial Sudamericana:")
 
     for doc in libros.find({
-        'editor.nombre': 'Santillana'
+        'editorial.nombre': 'Sudamericana'
     }):
         print(doc)
 
