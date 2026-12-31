@@ -53,7 +53,55 @@ def consultar_avanzadas(libros, nombre_mongo):
             "Título:", doc['titulo'],
             "| Año:", doc['anio']
         )
-        
+
+    # 6. Buscar libros con reseñas de Juan y puntuación >= 4
+    print("\n6. Libros con reseñas de Juan:")
+
+    for doc in libros.find({
+        'reseñas': {
+            '$elemMatch': {
+                'usuario': 'juan',
+                'puntos': {'$gte': 4}
+            }
+        }
+    }):
+        print(doc)
+
+     # 7. Buscar libros con todas las categorías novela e historia
+    print("\n7. Libros con categorías novela e historia:")
+
+    for doc in libros.find({
+        'categorias': {'$all': ['novela', 'historia']}
+    }):
+        print(doc)
+
+    # 8. Buscar libros con exactamente 2 categorías
+    print("\n8. Libros con exactamente 2 categorías:")
+
+    for doc in libros.find({
+        'categorias': {'$size': 2}
+    }):
+        print(doc)
+
+    # 9. Buscar libros de la editorial Santillana
+    print("\n9. Libros de la editorial Santillana:")
+
+    for doc in libros.find({
+        'editor.nombre': 'Santillana'
+    }):
+        print(doc)
+
+    # 10. Buscar títulos que empiecen con La
+    print("\n10. Libros cuyo título empieza con La:")
+
+    for doc in libros.find({
+        'titulo': {
+            '$regex': '^La',
+            '$options': 'i'
+        }
+    }):
+        print(doc)
+
 consultar_avanzadas(libros_local, "MongoDB Localhost")
 consultar_avanzadas(libros_atlas, "MongoDB Atlas")
 
